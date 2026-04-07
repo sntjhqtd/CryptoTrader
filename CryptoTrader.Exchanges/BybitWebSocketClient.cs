@@ -2,16 +2,16 @@ using System.Net.WebSockets;
 using System.Text.Json;
 using CryptoTrader.Core;
 
-namespace CryptoTrader.Arbitrage;
+namespace CryptoTrader.Exchanges;
 
-internal sealed class BybitWebSocketChannel : ExchangeWebSocketChannel
+public sealed class BybitWebSocketClient : ExchangeWebSocketClient
 {
-	public BybitWebSocketChannel(Action<Ticker> onTicker, Action<FundingRate> onFundingRate, int reconnectDelayMs)
+	public BybitWebSocketClient(Action<Ticker> onTicker, Action<FundingRate> onFundingRate, int reconnectDelayMs)
 		: base(onTicker, onFundingRate, reconnectDelayMs)
 	{
 	}
 
-	protected override ExchangeName Exchange => ExchangeName.Bybit;
+	public override ExchangeName Exchange => ExchangeName.Bybit;
 
 	protected override Uri WebSocketUri => new("wss://stream.bybit.com/v5/public/linear");
 
@@ -88,7 +88,12 @@ internal sealed class BybitWebSocketChannel : ExchangeWebSocketChannel
 			return null;
 		}
 
-		var rate = data.TryGetProperty("fundingRate", out var rateEl) ? ParseDecimal(rateEl) : 0m;
+		if (!data.TryGetProperty("fundingRate", out var rateEl))
+		{
+			return null;
+		}
+
+		var rate = ParseDecimal(rateEl);
 		var nextTime = data.TryGetProperty("nextFundingTime", out var nextEl)
 			&& long.TryParse(nextEl.GetString(), out var nextTs)
 				? DateTimeOffset.FromUnixTimeMilliseconds(nextTs)

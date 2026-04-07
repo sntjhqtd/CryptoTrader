@@ -344,7 +344,8 @@ public sealed class ArbitrageEngine
 		{
 			return _fundingCache
 				.Where(item => item.Value.Value.Symbol == symbol
-					&& now - item.Value.CachedAt <= TimeSpan.FromMilliseconds(_settings.MaxStaleDataMs))
+					//&& now - item.Value.CachedAt <= TimeSpan.FromMilliseconds(_settings.MaxStaleDataMs)
+					)
 				.ToDictionary(item => item.Value.Value.Exchange, item => item.Value.Value.Rate);
 		}
 	}

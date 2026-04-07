@@ -10,4 +10,5 @@ obj/
 *.suo
 
 src/CryptoTrader.App/appsettings.json
+CryptoTrader.App/appsettings.json
 

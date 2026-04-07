@@ -2,16 +2,16 @@ using System.Net.WebSockets;
 using System.Text.Json;
 using CryptoTrader.Core;
 
-namespace CryptoTrader.Arbitrage;
+namespace CryptoTrader.Exchanges;
 
-internal sealed class BinanceWebSocketChannel : ExchangeWebSocketChannel
+public sealed class BinanceWebSocketClient : ExchangeWebSocketClient
 {
-	public BinanceWebSocketChannel(Action<Ticker> onTicker, Action<FundingRate> onFundingRate, int reconnectDelayMs)
+	public BinanceWebSocketClient(Action<Ticker> onTicker, Action<FundingRate> onFundingRate, int reconnectDelayMs)
 		: base(onTicker, onFundingRate, reconnectDelayMs)
 	{
 	}
 
-	protected override ExchangeName Exchange => ExchangeName.Binance;
+	public override ExchangeName Exchange => ExchangeName.Binance;
 
 	protected override Uri WebSocketUri => new("wss://fstream.binance.com/ws");
 

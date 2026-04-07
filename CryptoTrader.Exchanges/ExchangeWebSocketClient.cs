@@ -4,9 +4,9 @@ using System.Text;
 using System.Text.Json;
 using CryptoTrader.Core;
 
-namespace CryptoTrader.Arbitrage;
+namespace CryptoTrader.Exchanges;
 
-internal abstract class ExchangeWebSocketChannel
+public abstract class ExchangeWebSocketClient
 {
 	private readonly Action<Ticker> _onTicker;
 	private readonly Action<FundingRate> _onFundingRate;
@@ -14,14 +14,14 @@ internal abstract class ExchangeWebSocketChannel
 	private readonly SemaphoreSlim _sendLock = new(1, 1);
 	private ClientWebSocket? _webSocket;
 
-	protected ExchangeWebSocketChannel(Action<Ticker> onTicker, Action<FundingRate> onFundingRate, int reconnectDelayMs)
+	protected ExchangeWebSocketClient(Action<Ticker> onTicker, Action<FundingRate> onFundingRate, int reconnectDelayMs)
 	{
 		_onTicker = onTicker;
 		_onFundingRate = onFundingRate;
 		_reconnectDelayMs = Math.Max(1000, reconnectDelayMs);
 	}
 
-	protected abstract ExchangeName Exchange { get; }
+	public abstract ExchangeName Exchange { get; }
 
 	protected abstract Uri WebSocketUri { get; }
 

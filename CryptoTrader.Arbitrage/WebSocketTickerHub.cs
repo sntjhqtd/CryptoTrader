@@ -1,10 +1,11 @@
 using CryptoTrader.Core;
+using CryptoTrader.Exchanges;
 
 namespace CryptoTrader.Arbitrage;
 
 internal sealed class WebSocketTickerHub
 {
-	private readonly List<ExchangeWebSocketChannel> _channels = [];
+	private readonly List<ExchangeWebSocketClient> _clients = [];
 	private readonly List<Task> _workers = [];
 	private readonly object _symbolsLock = new();
 	private HashSet<string> _symbols;
@@ -21,18 +22,7 @@ internal sealed class WebSocketTickerHub
 
 		foreach (var exchange in enabledExchanges.Distinct())
 		{
-			switch (exchange)
-			{
-				case ExchangeName.Binance:
-					_channels.Add(new BinanceWebSocketChannel(onTicker, onFundingRate, reconnectDelayMs));
-					break;
-				case ExchangeName.Bybit:
-					_channels.Add(new BybitWebSocketChannel(onTicker, onFundingRate, reconnectDelayMs));
-					break;
-				case ExchangeName.Okex:
-					_channels.Add(new OkxWebSocketChannel(onTicker, onFundingRate, reconnectDelayMs));
-					break;
-			}
+			_clients.Add(ExchangeWebSocketClientFactory.Create(exchange, onTicker, onFundingRate, reconnectDelayMs));
 		}
 	}
 
@@ -44,9 +34,9 @@ internal sealed class WebSocketTickerHub
 		}
 
 		_cts = new CancellationTokenSource();
-		foreach (var channel in _channels)
+		foreach (var client in _clients)
 		{
-			_workers.Add(Task.Run(() => channel.RunAsync(GetSymbolsSnapshot, _cts.Token), _cts.Token));
+			_workers.Add(Task.Run(() => client.RunAsync(GetSymbolsSnapshot, _cts.Token), _cts.Token));
 		}
 
 		return Task.CompletedTask;
@@ -60,9 +50,9 @@ internal sealed class WebSocketTickerHub
 		}
 
 		_cts.Cancel();
-		foreach (var channel in _channels)
+		foreach (var client in _clients)
 		{
-			channel.Abort();
+			client.Abort();
 		}
 		try
 		{
@@ -101,7 +91,7 @@ internal sealed class WebSocketTickerHub
 			_symbols = normalized;
 		}
 
-		await Task.WhenAll(_channels.Select(channel => channel.UpdateSymbolsAsync(added, removed, cancellationToken)));
+		await Task.WhenAll(_clients.Select(client => client.UpdateSymbolsAsync(added, removed, cancellationToken)));
 		return true;
 	}
 

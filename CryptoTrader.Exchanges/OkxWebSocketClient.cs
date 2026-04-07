@@ -2,16 +2,16 @@ using System.Net.WebSockets;
 using System.Text.Json;
 using CryptoTrader.Core;
 
-namespace CryptoTrader.Arbitrage;
+namespace CryptoTrader.Exchanges;
 
-internal sealed class OkxWebSocketChannel : ExchangeWebSocketChannel
+public sealed class OkxWebSocketClient : ExchangeWebSocketClient
 {
-	public OkxWebSocketChannel(Action<Ticker> onTicker, Action<FundingRate> onFundingRate, int reconnectDelayMs)
+	public OkxWebSocketClient(Action<Ticker> onTicker, Action<FundingRate> onFundingRate, int reconnectDelayMs)
 		: base(onTicker, onFundingRate, reconnectDelayMs)
 	{
 	}
 
-	protected override ExchangeName Exchange => ExchangeName.Okex;
+	public override ExchangeName Exchange => ExchangeName.Okex;
 
 	protected override Uri WebSocketUri => new("wss://ws.okx.com:8443/ws/v5/public");
 

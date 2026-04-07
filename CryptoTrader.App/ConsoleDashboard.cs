@@ -187,8 +187,10 @@ public sealed class ConsoleDashboard
 			var opportunitiesTable = new Table().Border(TableBorder.Rounded).Title("[bold]最近机会[/]");
 			opportunitiesTable.AddColumn("时间");
 			opportunitiesTable.AddColumn("合约");
-			opportunitiesTable.AddColumn("买入");
-			opportunitiesTable.AddColumn("卖出");
+			opportunitiesTable.AddColumn("买入交易所");
+			opportunitiesTable.AddColumn("买入价格");
+			opportunitiesTable.AddColumn("卖出交易所");
+			opportunitiesTable.AddColumn("卖出价格");
 			opportunitiesTable.AddColumn("净价差");
 			opportunitiesTable.AddColumn("资金费差");
 			foreach (var item in _recentOpportunities
@@ -198,14 +200,16 @@ public sealed class ConsoleDashboard
 				opportunitiesTable.AddRow(
 					item.Timestamp.ToLocalTime().ToString("HH:mm:ss"),
 					item.Symbol,
-					$"{item.BuyExchange}@{item.BuyPrice}",
-					$"{item.SellExchange}@{item.SellPrice}",
+					item.BuyExchange.ToString(),
+					item.BuyPrice.ToString("0.########"),
+					item.SellExchange.ToString(),
+					item.SellPrice.ToString("0.########"),
 					GetSpreadMarkup(item.NetSpreadRate),
 					GetFundingMarkup(item.FundingDiff));
 			}
 			if (_recentOpportunities.Count == 0)
 			{
-				opportunitiesTable.AddRow("-", "-", "-", "-", "-", "-");
+				opportunitiesTable.AddRow("-", "-", "-", "-", "-", "-", "-", "-");
 			}
 
 			var tradesTable = new Table().Border(TableBorder.Rounded).Title("[bold]最近执行[/]");
