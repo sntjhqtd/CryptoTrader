@@ -3,15 +3,13 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{00BB77B9-B341-47FA-90EB-AC9B85928E27}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CryptoTrader.Core", "CryptoTrader.Core\CryptoTrader.Core.csproj", "{E63E4E79-09A3-4A37-A84E-435ED9BCCB9A}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CryptoTrader.Core", "src\CryptoTrader.Core\CryptoTrader.Core.csproj", "{E63E4E79-09A3-4A37-A84E-435ED9BCCB9A}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CryptoTrader.Exchanges", "CryptoTrader.Exchanges\CryptoTrader.Exchanges.csproj", "{353C15E6-21D6-4E28-AE4C-6C02229D1CEF}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CryptoTrader.Exchanges", "src\CryptoTrader.Exchanges\CryptoTrader.Exchanges.csproj", "{353C15E6-21D6-4E28-AE4C-6C02229D1CEF}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CryptoTrader.Arbitrage", "CryptoTrader.Arbitrage\CryptoTrader.Arbitrage.csproj", "{24C7EC57-AEFC-4B8F-89DC-A81181FEAE04}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CryptoTrader.Arbitrage", "src\CryptoTrader.Arbitrage\CryptoTrader.Arbitrage.csproj", "{24C7EC57-AEFC-4B8F-89DC-A81181FEAE04}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CryptoTrader.App", "src\CryptoTrader.App\CryptoTrader.App.csproj", "{BD5A8232-04C9-443B-8442-28B5497E778D}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CryptoTrader.App", "CryptoTrader.App\CryptoTrader.App.csproj", "{BD5A8232-04C9-443B-8442-28B5497E778D}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
